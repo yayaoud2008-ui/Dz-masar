@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@theme {
+  --font-calligraphy: "Aref Ruqaa", Georgia, serif;
+  --font-sans: "Cairo", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --drop-primary: #d4a843;
+  --drop-secondary: #8f6b24;
+  --drop-bg: #0a0a0b;
+  --drop-text: #f3f0ea;
+  --drop-surface: color-mix(in srgb, var(--drop-text) 5%, var(--drop-bg));
+  --drop-surface-elevated: color-mix(in srgb, var(--drop-text) 9%, var(--drop-bg));
+  --drop-border: color-mix(in srgb, var(--drop-text) 14%, transparent);
+  --drop-muted: color-mix(in srgb, var(--drop-text) 62%, var(--drop-bg));
+  --drop-glow: color-mix(in srgb, var(--drop-primary) 26%, transparent);
+  --drop-on-primary: #0a0a0b;
+  --theme-transition: 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  direction: rtl;
+  scroll-behavior: smooth;
+  background-color: var(--drop-bg);
+  color: var(--drop-text);
+  font-family: var(--font-sans);
+  transition: background-color var(--theme-transition), color var(--theme-transition);
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: clip;
+  background-color: var(--drop-bg);
+  color: var(--drop-text);
+  font-family: var(--font-sans);
+  transition: background-color var(--theme-transition), color var(--theme-transition);
+}
+
+/* Smooth theme propagation across dynamic drop views */
+.theme-surface {
+  background-color: var(--drop-surface);
+  border-color: var(--drop-border);
+  transition:
+    background-color var(--theme-transition),
+    border-color var(--theme-transition),
+    color var(--theme-transition);
+}
+
+.theme-surface-elevated {
+  background-color: var(--drop-surface-elevated);
+  border-color: var(--drop-border);
+  transition:
+    background-color var(--theme-transition),
+    border-color var(--theme-transition),
+    color var(--theme-transition);
+}
+
+.theme-divider {
+  border-color: var(--drop-border);
+  transition: border-color var(--theme-transition);
+}
+
+.theme-muted {
+  color: var(--drop-muted);
+  transition: color var(--theme-transition);
+}
+
+.theme-primary-btn {
+  background-color: var(--drop-primary);
+  color: var(--drop-on-primary);
+  transition:
+    background-color var(--theme-transition),
+    color var(--theme-transition),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms ease;
+}
+
+.theme-primary-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.theme-primary-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.theme-outline-btn {
+  border: 1px solid color-mix(in srgb, var(--drop-primary) 55%, var(--drop-border));
+  color: var(--drop-text);
+  background-color: color-mix(in srgb, var(--drop-primary) 6%, transparent);
+  transition:
+    background-color var(--theme-transition),
+    border-color var(--theme-transition),
+    color var(--theme-transition),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.theme-outline-btn:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--drop-primary) 16%, transparent);
+  border-color: var(--drop-primary);
+}
+
+.font-calligraphy {
+  font-family: var(--font-calligraphy);
+  line-height: 1.3;
+}
+
+/* Subtle analog film grain overlay (non-interactive, compositor-safe) */
+.masar-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Ambient drop glow */
+.drop-ambient-glow {
+  background: radial-gradient(
+    ellipse 62% 48% at 50% 0%,
+    var(--drop-glow) 0%,
+    transparent 72%
+  );
+  transition: background var(--theme-transition);
+}
+
+/* Marquee animation for "كل درب… مسار" */
+@keyframes masar-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(50%);
+  }
+}
+
+.animate-masar-marquee {
+  display: flex;
+  width: max-content;
+  animation: masar-marquee 26s linear infinite;
+}
+
+.animate-masar-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 2px solid var(--drop-primary);
+  outline-offset: 2px;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-masar-marquee {
+    animation: none;
+  }
+  :root {
+    --theme-transition: 0ms;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

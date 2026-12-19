@@ -1,0 +1,6 @@
+{
+  "name": "مسار | Masar",
+  "description": "علامة أزياء شارع جزائرية فاخرة تروي قصتها عبر إصدارات الصحراء والثلج والغابة والبحر والجبل، بثيمات ديناميكية وتوصيل للدفع عند الاستلام عبر 58 ولاية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
